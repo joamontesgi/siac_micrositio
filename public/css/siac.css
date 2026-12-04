@@ -528,6 +528,18 @@ body.siac-site > footer.siac-site-footer div.footer-info p {
   color: #ddd;
 }
 
+body.siac-site > footer.siac-site-footer .siac-visit-counter {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: #c8dce0;
+}
+
+body.siac-site > footer.siac-site-footer .siac-visit-counter strong {
+  color: var(--siac-teal);
+  font-weight: 700;
+}
+
 main.detalle h1 {
   color: var(--siac-gold);
   font-weight: 700;
@@ -1536,6 +1548,35 @@ body.siac-page-home > main.detalle {
 .siac-account-intro { border-top: 5px solid #94a53c; padding-top: 1.5rem; }
 .siac-account-label { text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; color: #596627; }
 .siac-account-panel { padding: 2rem; background: #f6f6f1; border: 1px solid #deded4; border-radius: 4px; }
+/* Panel claro: evita heredar texto blanco del área azul del micrositio */
+main.detalle .siac-account-panel { color: #2a2d3e; }
+main.detalle .siac-account-panel label { color: #3d4260; font-weight: 600; }
+main.detalle .siac-account-panel .text-muted { color: #5f6480 !important; }
+main.detalle .siac-account-panel #auth-status { color: #2a2d3e; }
+main.detalle .siac-account-panel .form-control {
+  background: #fff;
+  border-color: #b8b9ae;
+  color: #23263f;
+}
+main.detalle .siac-account-panel .form-control::placeholder { color: #8a8d9a; }
+main.detalle .siac-account-panel .form-control:focus {
+  background: #fff;
+  border-color: #596627;
+  color: #23263f;
+  box-shadow: 0 0 0 0.2rem rgba(89, 102, 39, 0.22);
+}
+main.detalle .siac-account-panel .siac-upload h2 { color: #596627; }
+main.detalle .siac-account-panel .btn-link { color: #3d5a14; }
+main.detalle .siac-account-panel .btn-default {
+  background: #fff;
+  border-color: #b8b9ae;
+  color: #2a2d3e;
+}
+main.detalle .siac-account-panel a:not(.btn):not(.btn-link) { color: #007f76; }
+main.detalle .siac-account-panel input[type="file"].form-control {
+  padding: 0.35rem 0.5rem;
+  color: #23263f;
+}
 .siac-account-panel [hidden] { display: none !important; }
 .siac-account-options { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: 1rem; }
 .siac-account-options .btn { padding-left: 0; margin-right: .75rem; white-space: normal; text-align: left; }

@@ -45,6 +45,7 @@
   <script src="{{ asset('unal/js/simpleParallax.min.js') }}"></script>
   <script src="{{ asset('unal/js/scripts.js') }}"></script>
   <script type="module" src="/js/siac-auth.js"></script>
+  <script src="{{ asset('js/siac-visitas.js') }}?v={{ filemtime(public_path('js/siac-visitas.js')) }}" defer></script>
   @stack('scripts')
 </body>
 </html>

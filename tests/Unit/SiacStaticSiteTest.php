@@ -62,6 +62,8 @@ class SiacStaticSiteTest extends TestCase
         $this->assertStringContainsString('/js/siac-documents.js', $pages['documentos/index.html']);
         $this->assertStringContainsString('id="siac-auth"', $pages['login/index.html']);
         $this->assertStringContainsString('/js/siac-auth.js', $pages['index.html']);
+        $this->assertStringContainsString('id="siac-visit-count"', $pages['index.html']);
+        $this->assertStringContainsString('/js/siac-visitas.js', $pages['index.html']);
         $this->assertStringNotContainsString('action="/login', $pages['login/index.html']);
         $this->assertStringContainsString('Página no encontrada', $pages['404.html']);
     }
