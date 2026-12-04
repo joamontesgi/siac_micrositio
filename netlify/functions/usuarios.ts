@@ -7,11 +7,15 @@ const cors = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
+const DEFAULT_IDENTITY_ADMINS = ["joamontesgi@unal.edu.co"];
+
 function adminEmails(): string[] {
-  return (process.env.SIAC_IDENTITY_ADMINS || "")
+  const fromEnv = (process.env.SIAC_IDENTITY_ADMINS || "")
     .split(",")
     .map((value) => value.trim().toLowerCase())
     .filter(Boolean);
+
+  return [...new Set([...DEFAULT_IDENTITY_ADMINS, ...fromEnv])];
 }
 
 async function requireAdmin() {

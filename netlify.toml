@@ -9,3 +9,7 @@
   APP_DEBUG = "false"
   SESSION_DRIVER = "array"
   CACHE_DRIVER = "array"
+
+# Disponible en funciones serverless (administración de Netlify Identity).
+[context.all.environment]
+  SIAC_IDENTITY_ADMINS = "joamontesgi@unal.edu.co"
