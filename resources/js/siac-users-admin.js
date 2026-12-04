@@ -1,8 +1,16 @@
 const api = "/api/usuarios";
+let controller = null;
 
+// Se invoca en cada cambio de sesión: solo se enlazan los eventos una vez
+// (antes cada llamada añadía otro listener y un clic enviaba varios POST).
 export async function setupUsersAdmin(getCurrentUser) {
     const panel = document.querySelector("#siac-users-admin");
     if (!panel) return;
+    if (controller) {
+        controller.getCurrentUser = getCurrentUser;
+        return controller.refresh();
+    }
+    controller = { getCurrentUser };
 
     const listBody = document.querySelector("#siac-users-list");
     const status = document.querySelector("#siac-users-status");
@@ -51,7 +59,7 @@ export async function setupUsersAdmin(getCurrentUser) {
             listBody.append(row);
             return;
         }
-        const current = (getCurrentUser()?.email || "").toLowerCase();
+        const current = (controller.getCurrentUser()?.email || "").toLowerCase();
         users.forEach(user => {
             const row = document.createElement("tr");
             const email = document.createElement("td");
@@ -86,8 +94,13 @@ export async function setupUsersAdmin(getCurrentUser) {
         });
     }
 
+    let creating = false;
     createForm?.addEventListener("submit", async event => {
         event.preventDefault();
+        if (creating) return;
+        creating = true;
+        const submitButton = createForm.querySelector('[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
         const email = createForm.querySelector('[name="email"]').value.trim();
         const password = createForm.querySelector('[name="password"]').value;
         say("Creando usuario…");
@@ -105,8 +118,12 @@ export async function setupUsersAdmin(getCurrentUser) {
             await refresh();
         } catch {
             say("Error de red al crear el usuario.", true);
+        } finally {
+            creating = false;
+            if (submitButton) submitButton.disabled = false;
         }
     });
 
+    controller.refresh = refresh;
     await refresh();
 }

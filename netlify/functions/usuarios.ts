@@ -31,9 +31,16 @@ const publicUser = (row: { id?: string; email?: string; createdAt?: string }) =>
   createdAt: row.createdAt,
 });
 
+function translate(message: string): string {
+  if (/already (been )?registered|already exists/i.test(message)) return "Ya existe un usuario con ese correo.";
+  if (/password/i.test(message)) return "La contraseña no es válida. Usa al menos 8 caracteres.";
+  if (/email/i.test(message)) return "El correo no es válido.";
+  return message;
+}
+
 function failure(error: unknown, fallback: string) {
   const status = error instanceof AuthError && error.status && error.status >= 400 ? error.status : 500;
-  const message = error instanceof AuthError && status < 500 && error.message ? error.message : fallback;
+  const message = error instanceof AuthError && status < 500 && error.message ? translate(error.message) : fallback;
   if (status >= 500) console.error("usuarios:", error);
   return Response.json({ error: message }, { status, headers: cors });
 }
