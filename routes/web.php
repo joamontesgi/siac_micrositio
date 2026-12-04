@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ConceptQualityValidationController as AdminConceptQualityValidationController;
 use App\Http\Controllers\Admin\DocumentController as AdminDocumentController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ConceptQualityValidationController;
 use App\Http\Controllers\DocumentController;
@@ -50,4 +51,9 @@ Route::prefix('admin')
             ->except(['show'])
             ->names('concept_validations')
             ->parameters(['validaciones-concepto' => 'validacion']);
+
+        Route::resource('usuarios', AdminUserController::class)
+            ->except(['show'])
+            ->names('users')
+            ->parameters(['usuarios' => 'usuario']);
     });

@@ -39,6 +39,11 @@
 
   @include('partials.unal.footer')
 
+  <aside class="siac-visit-badge" aria-live="polite" aria-label="Contador de visitas al micrositio">
+    <span class="siac-visit-badge-label">Visitas al sitio</span>
+    <strong class="siac-visit-count">…</strong>
+  </aside>
+
   <script src="{{ asset('unal/js/gsap-public/minified/gsap.min.js') }}"></script>
   <script src="{{ asset('unal/js/gsap-public/minified/ScrollToPlugin.min.js') }}"></script>
   <script src="{{ asset('unal/js/gsap-public/minified/ScrollTrigger.min.js') }}"></script>

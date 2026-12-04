@@ -24,8 +24,8 @@
           Algunos derechos reservados.<br />
           <a href="mailto:{{ config('siac.contact_email') }}">{{ config('siac.contact_email') }}</a><br />
           Actualización: {{ date('d/m/y') }}<br />
-          <span class="siac-visit-counter" id="siac-visit-counter" aria-live="polite">
-            Visitas al sitio: <strong id="siac-visit-count">…</strong>
+          <span class="siac-visit-counter" aria-live="polite">
+            Visitas al sitio: <strong class="siac-visit-count">…</strong>
           </span>
         </p>
       </div>

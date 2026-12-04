@@ -1,15 +1,18 @@
 (function () {
-  var el = document.getElementById("siac-visit-count");
-  if (!el) return;
+  var nodes = document.querySelectorAll(".siac-visit-count");
+  if (!nodes.length) return;
 
   var api = "/api/visitas";
   var sessionKey = "siac_visit_recorded";
 
   function show(total) {
-    el.textContent =
+    var text =
       typeof total === "number" && total >= 0
         ? total.toLocaleString("es-CO")
         : "—";
+    nodes.forEach(function (node) {
+      node.textContent = text;
+    });
   }
 
   (async function () {

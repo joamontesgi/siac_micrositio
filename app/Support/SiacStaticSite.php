@@ -64,14 +64,13 @@ class SiacStaticSite
         if (empty($content->pages()) || $indicators->totalCount() === 0) {
             throw new \RuntimeException('Genere el contenido y los indicadores antes de exportar.');
         }
-        $render = fn ($view, $data = []) => str_replace(
-            self::ORIGIN, '', view($view, $data)->render()
-        );
+        $render = fn ($view, $data = []) => $this->exportHtml($view, $data);
 
-        yield 'index.html' => $render('siac.home', [
+        $homeData = [
             'recentDocuments' => $this->documents(),
             'homeLead' => $content->homeLead(),
-        ]);
+        ];
+        yield 'index.html' => $render('siac.campana.index', $homeData);
         foreach ($content->pages() as $slug => $page) {
             if (! preg_match('/^[a-z0-9-]+$/', $slug)) {
                 throw new \RuntimeException('Slug no válido para exportación.');
@@ -97,5 +96,12 @@ class SiacStaticSite
         yield 'login/index.html' => $render('siac.static.login');
         yield 'buscar/index.html' => $render('siac.static.search');
         yield '404.html' => $render('siac.static.not-found');
+    }
+
+    private function exportHtml(string $view, array $data = []): string
+    {
+        $html = str_replace(self::ORIGIN, '', view($view, $data)->render());
+
+        return preg_replace('/\b(href|action)="\s*"/', '$1="/"', $html) ?? $html;
     }
 }

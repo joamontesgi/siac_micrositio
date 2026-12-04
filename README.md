@@ -78,8 +78,9 @@ php artisan db:seed --class=SiacSeeder
 | `/pagina/{slug}` | Páginas derivadas del PDF o de la leyenda Excel |
 | `/pagina/matriz-indicadores` | Tabla de indicadores (Excel) |
 | `/documentos` | Documentos por componente funcional (público) |
-| `/login` | Ingreso administrador |
+| `/login` | Ingreso administrador (Laravel) o cuenta Netlify Identity (sitio estático) |
 | `/admin/documentos` | CRUD de documentos (requiere sesión) |
+| `/admin/usuarios` | CRUD de usuarios del panel Laravel (requiere sesión) |
 | `/buscar` | Búsqueda en páginas y fuentes |
 
 - **Contenido editorial:** `storage/app/data/site_content.json` (PDF 6-oct + Excel + `content/siac_al_detalle.json` vía `scripts/build_site_content.py`).
@@ -97,4 +98,6 @@ Netlify publica una versión estática; PHP se utiliza únicamente durante el de
 
 Cada despliegue regenera el contenido y los indicadores desde las fuentes del repositorio. Incluye inicio, páginas informativas, matriz de indicadores con filtros, búsqueda en el navegador y descarga del PDF y Excel de referencia. Los cambios de contenido se publican mediante un nuevo despliegue.
 
-El inicio de sesión, la carga de archivos y la administración de documentos pertenecen a la aplicación Laravel y no se incluyen en esta publicación pública. No se necesita una base de datos para generar el sitio estático. Las direcciones desconocidas muestran una página 404 con enlaces al inicio y a la búsqueda.
+En Netlify, el inicio de sesión y la carga de documentos usan **Netlify Identity** (`/login`). Los administradores del sitio estático (correos en `SIAC_IDENTITY_ADMINS`) pueden crear y eliminar usuarios desde **Mi cuenta** si configuran `NETLIFY_ACCESS_TOKEN` y `SITE_ID` en el sitio. El contador de visitas se muestra fijo en pantalla y en el pie.
+
+El panel `/admin` (documentos, usuarios Laravel) corresponde a la aplicación PHP completa. No se necesita base de datos para generar el HTML estático. Las direcciones desconocidas muestran una página 404 con enlaces al inicio y a la búsqueda.

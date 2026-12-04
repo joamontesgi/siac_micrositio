@@ -35,9 +35,17 @@
         <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
       </form>
 
-      <p class="mt-3 small text-muted">
-        <a href="{{ route('siac.home') }}">Volver al inicio del micrositio</a>
-      </p>
+      <nav class="mt-3 siac-login-menu" aria-label="Enlaces de administración">
+        <ul class="list-unstyled small mb-0">
+          <li><a href="/">Volver al inicio del micrositio</a></li>
+          @auth
+            <li><a href="{{ route('admin.documents.index') }}">Panel de documentos</a></li>
+            <li><a href="{{ route('admin.users.index') }}">Crear y gestionar usuarios</a></li>
+          @else
+            <li class="text-muted">Tras ingresar, use el menú del panel para ir a <strong>Usuarios</strong>.</li>
+          @endauth
+        </ul>
+      </nav>
     </div>
   </div>
 @endsection

@@ -1,4 +1,5 @@
 import { login, signup, logout, getUser, getSettings, handleAuthCallback, requestPasswordRecovery, updateUser, acceptInvite, onAuthChange, refreshSession } from '@netlify/identity';
+import { setupUsersAdmin } from './siac-users-admin.js';
 
 const root = document.querySelector('#siac-auth');
 const callbackKeys = ['confirmation_token', 'recovery_token', 'invite_token', 'access_token', 'email_change_token', 'error', 'error_description'];
@@ -57,16 +58,54 @@ async function start() {
         submit.textContent = next === 'login' ? 'Ingresar' : next === 'recovery' ? 'Enviar enlace' : titles[next];
         message('');
     }
+    const sessionMenu = document.querySelector('#auth-session-menu');
+    const panels = {
+        upload: document.querySelector('#auth-panel-upload'),
+        users: document.querySelector('#auth-panel-users'),
+    };
+
+    function setAuthPanel(name) {
+        const panelName = panels[name] ? name : 'upload';
+        Object.entries(panels).forEach(([key, panel]) => {
+            if (panel) panel.hidden = key !== panelName;
+        });
+        sessionMenu?.querySelectorAll('[data-auth-panel]').forEach(button => {
+            const active = button.dataset.authPanel === panelName;
+            button.classList.toggle('is-active', active);
+            if (active) button.setAttribute('aria-current', 'page');
+            else button.removeAttribute('aria-current');
+        });
+        if (panelName === 'users') {
+            panels.users?.querySelector('#user-create-email')?.focus();
+        }
+    }
+
+    function setupSessionMenu() {
+        sessionMenu?.addEventListener('click', event => {
+            const button = event.target.closest('[data-auth-panel]');
+            if (!button) return;
+            setAuthPanel(button.dataset.authPanel);
+        });
+        if (location.hash === '#usuarios') setAuthPanel('users');
+    }
+
     function showSession(user) {
         if (!root) return;
-        if (!user) { setMode('login'); return; }
+        if (!user) {
+            setMode('login');
+            return;
+        }
         form.hidden = true;
         options.hidden = true;
         session.hidden = false;
         document.querySelector('#auth-title').textContent = 'Mi cuenta';
         document.querySelector('#auth-user').textContent = user.email;
         message('Tu sesión está activa.');
+        setAuthPanel(location.hash === '#usuarios' ? 'users' : 'upload');
+        setupUsersAdmin(() => user).catch(() => {});
     }
+    setupSessionMenu();
+
     const user = await getUser();
     nav(user);
     if (!root) return;

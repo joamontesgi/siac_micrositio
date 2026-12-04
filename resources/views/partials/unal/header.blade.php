@@ -43,7 +43,7 @@
 
   <div id="bs-navbar" class="navigation d-none d-md-block">
     <div class="site-url" id="subdominio">
-      <a href="{{ route('siac.home') }}">{{ config('siac.site_url_label') }}</a>
+      <a href="/">{{ config('siac.site_url_label') }}</a>
     </div>
     <div class="buscador" id="buscador">
       <form action="{{ route('siac.search') }}" method="get" class="siac-search-inline">
@@ -68,9 +68,13 @@
         @else
           <div class="btn-group">
             @php
-              $href = isset($item['route'])
-                ? (isset($item['params']) ? route($item['route'], $item['params']) : route($item['route']))
-                : '#';
+              if (($item['route'] ?? null) === 'siac.home') {
+                $href = '/';
+              } elseif (isset($item['route'])) {
+                $href = isset($item['params']) ? route($item['route'], $item['params']) : route($item['route']);
+              } else {
+                $href = '#';
+              }
             @endphp
             <a href="{{ $href }}" class="btn btn-default">{{ $item['label'] }}</a>
           </div>
@@ -89,11 +93,11 @@
   </div>
 
   <nav class="navbar navbar-light light-blue lighten-4 main_menu">
-    <a class="navbar-brand d-block d-md-none" href="{{ route('siac.home') }}">SIAC</a>
+    <a class="navbar-brand d-block d-md-none" href="/">SIAC</a>
     <button class="navbar-toggler collapsed d-block d-md-none" type="button" data-toggle="collapse" data-target="#navbar_content" aria-controls="navbar_content" aria-expanded="false" aria-label="Toggle navigation" id="btn_hamburguer"></button>
     <div class="collapse navbar-collapse" id="navbar_content">
       <div class="site-url" id="container_subdominio_mobil">
-        <a href="{{ route('siac.home') }}">{{ config('siac.site_url_label') }}</a>
+        <a href="/">{{ config('siac.site_url_label') }}</a>
       </div>
       <form action="{{ route('siac.search') }}" method="get" class="buscador px-3 pb-2">
         <input type="search" name="q" class="form-control" placeholder="Buscar…" value="{{ request('q') }}" />

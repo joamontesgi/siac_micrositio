@@ -10,6 +10,7 @@
     <h1 id="auth-title">Iniciar sesión</h1>
     <p>Accede con tu correo y contraseña.</p>
     <p class="text-muted">Si es tu primer ingreso a este sitio, crea una cuenta y confirma tu correo electrónico.</p>
+    <p class="text-muted">Tras iniciar sesión verás un menú para <strong>subir documentos</strong> o <strong>crear usuarios</strong> (administradores).</p>
     <a href="/">Volver al micrositio</a>
   </div>
   <div class="siac-account-panel">
@@ -34,8 +35,19 @@
     </div>
     <div id="auth-session" hidden>
       <p>Sesión iniciada como <strong id="auth-user"></strong>.</p>
-      <a href="/" class="btn btn-primary">Ir al micrositio</a>
-      <button type="button" class="btn btn-default" id="auth-logout">Cerrar sesión</button>
+      <div class="siac-account-actions">
+        <a href="/" class="btn btn-primary">Ir al micrositio</a>
+        <button type="button" class="btn btn-default" id="auth-logout">Cerrar sesión</button>
+      </div>
+      <nav id="auth-session-menu" class="siac-account-menu" aria-label="Opciones de mi cuenta">
+        <button type="button" class="siac-account-menu-item is-active" data-auth-panel="upload" aria-current="page">
+          Subir documento
+        </button>
+        <button type="button" class="siac-account-menu-item" data-auth-panel="users">
+          Crear usuarios
+        </button>
+      </nav>
+      <div id="auth-panel-upload" class="siac-account-panel-section">
       <form id="upload-form" class="siac-upload" enctype="multipart/form-data" aria-labelledby="upload-title">
         <h2 id="upload-title">Subir documento</h2>
         <p class="text-muted">El documento queda publicado en <a href="/documentos">Documentos</a>. Tamaño máximo: 4 MB.</p>
@@ -75,6 +87,37 @@
         <button type="submit" class="btn btn-primary" id="upload-submit">Subir documento</button>
         <p id="upload-status" role="status" aria-live="polite"></p>
       </form>
+      </div>
+      <div id="auth-panel-users" class="siac-account-panel-section" hidden>
+      <section id="siac-users-admin" class="siac-users-admin" aria-labelledby="users-admin-title">
+        <h2 id="users-admin-title">Administración de usuarios</h2>
+        <p class="text-muted">Solo correos autorizados como administradores pueden crear o eliminar cuentas del sitio.</p>
+        <p id="siac-users-status" role="status" aria-live="polite"></p>
+        <form id="siac-users-create" class="siac-users-create">
+          <div class="form-group">
+            <label for="user-create-email">Correo del nuevo usuario</label>
+            <input class="form-control" id="user-create-email" name="email" type="email" required maxlength="254" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="user-create-password">Contraseña temporal</label>
+            <input class="form-control" id="user-create-password" name="password" type="password" required minlength="8" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary">Crear usuario</button>
+        </form>
+        <div class="table-responsive siac-users-table-wrap">
+          <table class="table table-sm siac-users-table">
+            <thead>
+              <tr>
+                <th>Correo</th>
+                <th>Registro</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="siac-users-list"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
     </div>
   </div>
 </section>
