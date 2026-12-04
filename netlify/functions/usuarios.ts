@@ -56,7 +56,13 @@ export default async (req: Request) => {
 
   if (req.method === "GET") {
     try {
-      const users = await admin.listUsers({ perPage: 1000 });
+      const users: Awaited<ReturnType<typeof admin.listUsers>> = [];
+      const perPage = 500; // Identity API rejects per_page above 500
+      for (let page = 1; page <= 50; page++) {
+        const batch = await admin.listUsers({ page, perPage });
+        users.push(...batch);
+        if (batch.length < perPage) break;
+      }
       return Response.json({ users: users.map(publicUser) }, { headers: { ...cors, "Cache-Control": "no-store" } });
     } catch (error) {
       return failure(error, "No fue posible listar usuarios.");
